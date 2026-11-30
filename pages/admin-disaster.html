@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raksha Setu - Flood and Disaster</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>🌊 Flood and Disaster</h1><small>Admin Panel</small>
+        </div>
+        <button onclick="location='/admin'">← Back</button>
+    </header>
+    <main>
+        <div id="msg" class="msg"></div>
+
+        <div class="panel">
+            <h2>🗺️ Map</h2>
+            <p id="pin" class="pin">Map pe tap karo (station/shelter/disaster ki location)</p>
+            <div id="map"></div>
+            <p class="pin">🟢 Normal · 🟠 Warning · 🔴 Danger/Disaster · 🔵 Shelter</p>
+        </div>
+
+        <div class="panel">
+            <h2>🌊 Flood Stations</h2>
+            <label>Station ka naam</label><input id="stName" placeholder="Jaise: Alaknanda Bridge">
+            <label>Nadi</label><input id="stRiver" placeholder="Jaise: Alaknanda">
+            <div class="row">
+                <div><label>Warning (m)</label><input id="stWarn" type="number" step="0.1"></div>
+                <div><label>Danger (m)</label><input id="stDanger" type="number" step="0.1"></div>
+            </div>
+            <label>Abhi ka level (m)</label><input id="stLevel" type="number" step="0.1" value="0">
+            <button class="blue" onclick="addStation()">＋ Station Jodo</button>
+            <label style="margin-top:10px"><input id="stSms" type="checkbox" style="width:auto"> Level badhne par
+                auto-alert ke saath SMS bhi bhejo</label>
+            <div id="stations"></div>
+        </div>
+
+        <div class="panel">
+            <h2>⚠️ Disasters</h2>
+            <label>Type</label>
+            <select id="dType">
+                <option>Flood</option>
+                <option>Earthquake</option>
+                <option>Landslide</option>
+                <option>Cyclone</option>
+                <option>Fire</option>
+                <option>Other</option>
+            </select>
+            <label>Title</label><input id="dTitle" placeholder="Jaise: Alaknanda me baadh">
+            <label>Location</label><input id="dLoc">
+            <label>Severity</label>
+            <select id="dSev">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+            <label>Details</label><textarea id="dDesc" rows="2"></textarea>
+            <label><input id="dAlert" type="checkbox" style="width:auto" checked> Users ko alert bhejo</label>
+            <label><input id="dSms" type="checkbox" style="width:auto"> SMS bhi bhejo</label>
+            <button onclick="addDisaster()">⚠️ Disaster Add Karo</button>
+            <div id="disasters"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🏕️ Relief Shelters</h2>
+            <label>Shelter ka naam</label><input id="shName">
+            <label>Location</label><input id="shLoc">
+            <div class="row">
+                <div><label>Capacity</label><input id="shCap" type="number" min="0"></div>
+                <div><label>Phone</label><input id="shPhone"></div>
+            </div>
+            <button class="blue" onclick="addShelter()">＋ Shelter Jodo</button>
+            <div id="shelters"></div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/admin-disaster.js"></script>
+</body>
+
+</html>

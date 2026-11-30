@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raksha Setu - Sensors</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>📡 Live Sensors</h1><small id="who">Monitoring</small>
+        </div>
+        <button onclick="back()">← Back</button>
+    </header>
+    <main>
+        <div id="msg" class="msg"></div>
+
+        <div class="panel" id="adminBox" style="display:none">
+            <h2>＋ Naya Sensor Jodo</h2>
+            <label>Sensor ka naam</label><input id="sName" placeholder="Jaise: Alaknanda Level Sensor">
+            <label>Type</label>
+            <select id="sType">
+                <option value="water_level">🌊 Water Level (m)</option>
+                <option value="rain">🌧️ Rain (mm/h)</option>
+                <option value="temperature">🌡️ Temperature (°C)</option>
+                <option value="humidity">💧 Humidity (%)</option>
+            </select>
+            <label>Flood station se jodo (sirf water level ke liye)</label>
+            <select id="sStation">
+                <option value="">-- koi nahi --</option>
+            </select>
+            <div class="row">
+                <div><label>Warning</label><input id="sWarn" type="number" step="0.1"></div>
+                <div><label>Danger</label><input id="sDanger" type="number" step="0.1"></div>
+            </div>
+            <label><input id="sSms" type="checkbox" style="width:auto"> Alert aane par users ko SMS bhi bhejo</label>
+            <button class="blue" onclick="addSensor()">＋ Sensor Banao</button>
+            <p class="pin">Sensor banne par ek <b>API key</b> milegi. Wahi ESP32 code me daalni hai.</p>
+        </div>
+
+        <div class="panel">
+            <h2>Sensors</h2>
+            <div id="list"></div>
+        </div>
+    </main>
+    <script src="/static/common.js"></script>
+    <script src="/static/sensors.js"></script>
+</body>
+
+</html>

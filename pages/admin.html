@@ -1,0 +1,70 @@
+Sahil Negi Jiii
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raksha Setu - Admin</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>🛡️ Raksha Setu</h1><small>Admin Panel</small>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </header>
+    <main>
+        <div id="msg" class="msg"></div>
+
+        <div id="wx" class="panel banner"><b>☁ Live Weather</b><br><span id="wxText">Loading...</span></div>
+        <a class="link-btn" href="/admin/disaster">🌊 Flood Monitoring and Disaster Management</a>
+        <a class="link-btn" href="/sensors">📡 Live Sensors</a>
+        <div class="stats">
+            <div class="stat"><b id="sTotal">0</b>Total SOS</div>
+            <div class="stat"><b id="sPend">0</b>Pending</div>
+            <div class="stat"><b id="sPpl">0</b>People</div>
+            <div class="stat"><b id="sUsers">0</b>Users</div>
+        </div>
+
+        <div class="panel">
+            <h2>📢 Alert Bhejo</h2>
+            <label>Level</label>
+            <select id="level">
+                <option>Info</option>
+                <option>Warning</option>
+                <option>Critical</option>
+            </select>
+            <label>Message</label>
+            <textarea id="almsg" rows="3"
+                placeholder="Jaise: Nadi ka jal star badh raha hai, uchi jagah jao."></textarea>
+            <label><input id="alsms" type="checkbox" style="width:auto"> Sabhi users ko SMS bhi bhejo</label>
+            <button onclick="sendAlert()">📢 Alert Bhejo</button>
+            <h2 style="margin-top:14px">Bheje gaye Alerts</h2>
+            <div id="alerts"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🗺️ Sabhi SOS Map Par</h2>
+            <div id="map"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🆘 SOS Requests</h2>
+            <div id="list"></div>
+        </div>
+
+        <div class="panel">
+            <h2>👥 Registered Users</h2>
+            <div id="users"></div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/admin.js"></script>
+</body>
+
+</html>

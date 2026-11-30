@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raksha Setu - Flood and Disasters</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>🌊 Flood and Disasters</h1><small>Live Updates</small>
+        </div>
+        <button onclick="location='/user'">← Back</button>
+    </header>
+    <main>
+        <div id="msg" class="msg"></div>
+
+        <div class="panel">
+            <h2>🔔 Alerts</h2>
+            <div id="alerts"></div>
+        </div>
+
+        <div class="panel">
+            <h2>⚠️ Active Disasters</h2>
+            <div id="disasters"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🗺️ Map</h2>
+            <div id="map"></div>
+            <p class="pin">🟢 Normal · 🟠 Warning · 🔴 Danger/Disaster · 🔵 Shelter</p>
+        </div>
+
+        <div class="panel">
+            <h2>🌊 River Water Levels</h2>
+            <div id="stations"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🏕️ Relief Shelters</h2>
+            <div id="shelters"></div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/user-disaster.js"></script>
+</body>
+
+</html>

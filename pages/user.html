@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raksha Setu - User</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>🛡️ Raksha Setu</h1><small id="who">User Panel</small>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </header>
+    <main>
+        <div id="msg" class="msg"></div>
+        <a class="link-btn" href="/user/disaster">🌊 Flood Monitoring and Disasters</a>
+
+
+        <div id="wx" class="panel banner"><b>☁ Live Weather</b><br><span id="wxText">Loading...</span></div>
+
+        <div class="panel">
+            <h2>🔔 Alerts</h2>
+            <div id="alerts"></div>
+        </div>
+
+        <div class="panel">
+            <h2>🆘 Report an Emergency</h2>
+            <p id="pin" class="pin">Map pe tap karke location chuno</p>
+            <div id="map"></div>
+            <button class="blue" onclick="gps()">📍 My GPS</button>
+            <label>Emergency Type</label>
+            <select id="type">
+                <option>Flood</option>
+                <option>Medical Emergency</option>
+                <option>Building Collapse</option>
+                <option>Fire</option>
+                <option>Food & Water</option>
+                <option>Landslide</option>
+            </select>
+            <label>Location / Address</label>
+            <input id="loc">
+            <label>People Affected</label>
+            <input id="people" type="number" min="1" value="1">
+            <label>Details</label>
+            <textarea id="desc" rows="3"></textarea>
+            <button onclick="submitSOS()">🆘 Submit SOS Request</button>
+        </div>
+
+        <div class="panel">
+            <h2>Meri Requests</h2>
+            <div id="list"></div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/user.js"></script>
+</body>
+
+</html>

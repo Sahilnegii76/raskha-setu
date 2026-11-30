@@ -1,0 +1,5 @@
+raksha.db
+raksha.db-*
+__pycache__/
+*.pyc
+.venv/
